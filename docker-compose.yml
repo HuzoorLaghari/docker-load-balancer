@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - web1
+      - web2
+      - web3
+    networks:
+      - lb-network
+
+  web1:
+    build: ./web
+    environment:
+      - INSTANCE_NAME=Web-Server-1
+    expose:
+      - "3000"
+    networks:
+      - lb-network
+
+  web2:
+    build: ./web
+    environment:
+      - INSTANCE_NAME=Web-Server-2
+    expose:
+      - "3000"
+    networks:
+      - lb-network
+
+  web3:
+    build: ./web
+    environment:
+      - INSTANCE_NAME=Web-Server-3
+    expose:
+      - "3000"
+    networks:
+      - lb-network
+
+networks:
+  lb-network:
+    driver: bridge

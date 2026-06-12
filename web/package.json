@@ -1,0 +1,12 @@
+{
+  "name": "docker-load-balancer-web",
+  "version": "1.0.0",
+  "description": "Simple node express app to demonstrate load balancing",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
